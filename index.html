@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website Image Extractor | FlipGear Studios</title>
+    <link rel="stylesheet" href="../toolkit.css" />
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1966373073418570"
+     crossorigin="anonymous"></script>
+  </head>
+  <body data-tool="website-images">
+    <header class="site-header">
+      <a class="brand" href="../../index.html"><img class="brand-logo" src="../../assets/flipgear-logo.png" alt="" aria-hidden="true" /><span>FlipGear Studios</span></a>
+      <nav class="main-nav" aria-label="Main navigation"><a href="../../tools/index.html">Tools</a><a href="../../web-games/index.html">Web Games</a>
+        <a href="../../chaos-twins/index.html">Game Dev</a><a href="../../blog/index.html">Blog</a><a href="../../index.html#build-notes">Build Notes</a></nav>
+      <div class="header-actions"><a href="../../tools/index.html">All Tools</a><a href="../../index.html">Home</a></div>
+    </header>
+    <main class="tool-shell">
+      <section class="tool-top">
+        <div>
+          <a class="back-link" href="../../tools/index.html">&larr; Back to tools</a>
+          <p class="eyebrow">Content Tool</p>
+          <h1>Website Image Extractor</h1>
+          <p>Find image URLs from a website address or pasted HTML, then copy the full list for downloading, research, or cleanup work.</p>
+        </div>
+        <div class="button-row">
+          <button class="button primary" id="scanWebsiteImages">Scan URL</button>
+          <button class="button" id="scanPastedHtml">Use Pasted HTML</button>
+          <button class="button" id="copyOutput">Copy URLs</button>
+          <button class="button" id="downloadImageUrls">Download List</button>
+        </div>
+      </section>
+<div class="tool-layout">
+        <div>
+          <section class="tool-panel">
+            <div class="website-image-controls">
+              <label>Website URL
+                <input id="websiteUrl" type="text" value="http://localhost:5173/index.html" spellcheck="false" />
+              </label>
+              <label>Result filter
+                <select id="imageFilter">
+                  <option value="all">All image candidates</option>
+                  <option value="raster">Photos and artwork</option>
+                  <option value="icons">Icons and favicons</option>
+                </select>
+              </label>
+            </div>
+            <p class="tool-note">Some sites block direct browser fetches with CORS. If the scan is blocked, open the page source, paste the HTML below, and use the same base website URL.</p>
+            <div class="tool-workspace single-column">
+              <label>Paste HTML fallback
+                <textarea id="input" spellcheck="false">&lt;img src='/assets/flipgear-logo.png' alt='FlipGear logo'&gt;
+&lt;img src='/assets/chaos-twins-studio.png' alt='Chaos Twins Studio'&gt;
+&lt;meta property='og:image' content='/assets/chaos-twins-studio.png'&gt;
+&lt;div style='background-image:url("/assets/flipgear-logo.png")'&gt;&lt;/div&gt;</textarea>
+              </label>
+            </div>
+            <div class="image-results-toolbar">
+              <strong id="imageResultCount">0 images found</strong>
+              <span>Images are deduplicated and resolved against the website URL.</span>
+            </div>
+            <div class="website-image-results" id="websiteImageResults" aria-live="polite"></div>
+            <label class="url-output-label">Image URL list
+              <textarea id="output" spellcheck="false" readonly></textarea>
+            </label>
+            <p class="status" id="status">Ready. Scan a URL or use the sample pasted HTML.</p>
+          </section>
+        </div>
+        </div>
+    </main>
+    <script src="../toolkit.js"></script>
+  </body>
+</html>
